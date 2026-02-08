@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Prompt Engineering o'rganish kurslari va tavsiyalar. O'zbekiston uchun AI promptlarni professional darajada yozishni o'rganing.">
+    <meta name="keywords" content="prompt engineering, AI kurslari, ChatGPT o'rganish, AI ta'lim, Uzbekistan AI maktab">
+    <title>Prompt Gallery Maktab - AI Promptlarni O'rganing</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;600;700;800&family=Bricolage+Grotesque:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0A0E27;
+            --secondary: #FF6B35;
+            --accent: #00D9FF;
+            --text: #E5E7EB;
+            --text-light: #9CA3AF;
+            --bg: #0F0F23;
+            --card-bg: #16213E;
+            --border: #2D3748;
+            --shadow: rgba(0, 0, 0, 0.08);
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-4: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .ad-banner {
+            background: #000;
+            color: #fff;
+            text-align: center;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+        
+        .ad-banner a {
+            color: var(--accent);
+            text-decoration: none;
+            margin-left: 8px;
+            transition: opacity 0.3s;
+        }
+        
+        .ad-banner a:hover {
+            opacity: 0.8;
+        }
+        
+        header {
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background: rgba(22, 33, 62, 0.8);
+        }
+        
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 80px 0;
+            text-align: center;
+            color: white;
+        }
+        
+        .hero h1 {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Courses Section */
+        .courses-section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 42px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 18px;
+            margin-bottom: 60px;
+        }
+        
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-bottom: 80px;
+        }
+        
+        .course-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px var(--shadow);
+        }
+        
+        .course-image {
+            width: 100%;
+            height: 200px;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .course-card:nth-child(2) .course-image {
+            background: var(--gradient-2);
+        }
+        
+        .course-card:nth-child(3) .course-image {
+            background: var(--gradient-3);
+        }
+        
+        .course-card:nth-child(4) .course-image {
+            background: var(--gradient-4);
+        }
+        
+        .course-content {
+            padding: 24px;
+        }
+        
+        .course-level {
+            display: inline-block;
+            background: rgba(102, 126, 234, 0.15);
+            color: #667eea;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+        
+        .course-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+        
+        .course-description {
+            font-size: 15px;
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            font-size: 14px;
+            color: var(--text-light);
+        }
+        
+        .course-duration {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .course-students {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        /* Tips Section */
+        .tips-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e9f2 100%);
+            padding: 80px 0;
+        }
+        
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+        
+        .tip-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tip-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: var(--gradient-1);
+        }
+        
+        .tip-card:nth-child(2)::before {
+            background: var(--gradient-2);
+        }
+        
+        .tip-card:nth-child(3)::before {
+            background: var(--gradient-3);
+        }
+        
+        .tip-card:nth-child(4)::before {
+            background: var(--gradient-4);
+        }
+        
+        .tip-number {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 48px;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+        }
+        
+        .tip-card:nth-child(2) .tip-number {
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .tip-card:nth-child(3) .tip-number {
+            background: var(--gradient-3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .tip-card:nth-child(4) .tip-number {
+            background: var(--gradient-4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .tip-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+        
+        .tip-description {
+            font-size: 16px;
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        
+        .tip-example {
+            background: rgba(102, 126, 234, 0.05);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+            font-size: 14px;
+            color: var(--text);
+            font-family: 'Courier New', monospace;
+        }
+        
+        /* Share Section */
+        .share-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 80px 0;
+        }
+        
+        .share-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            color: white;
+        }
+        
+        .share-content h2 {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        
+        .share-content p {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+        
+        .share-form {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+        
+        .form-group {
+            margin-bottom: 24px;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text);
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-family: 'Onest', sans-serif;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Onest', sans-serif;
+            width: 100%;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-section p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        
+        .contact-item a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .contact-item a:hover {
+            color: var(--accent);
+        }
+        
+        .contact-btn {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--primary);
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 16px;
+        }
+        
+        .contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 217, 255, 0.3);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 24px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+        }
+        
+        @media (max-width: 1024px) {
+            .courses-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="ad-banner">
+        Reklama uchun joy <a href="tel:+998977838253">+998-97-783-8253</a>
+    </div>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Prompt Gallery</div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Bosh sahifa</a></li>
+                    <li><a href="school.html">Maktab</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Prompt Engineering Maktabi</h1>
+            <p>AI bilan ishlashni professional darajada o'rganing. ChatGPT, Gemini, Claude va boshqa AI vositalaridan maksimal foydalanish sirlari.</p>
+        </div>
+    </section>
+
+    <section class="courses-section">
+        <div class="container">
+            <h2 class="section-title">Kurslar</h2>
+            <p class="section-subtitle">AI promptlarni yozishni o'rganish uchun to'liq kurslar to'plami</p>
+            
+            <div class="courses-grid">
+                <div class="course-card">
+                    <div class="course-image">🎯</div>
+                    <div class="course-content">
+                        <span class="course-level">Boshlang'ich</span>
+                        <h3 class="course-title">Prompt Engineering Asoslari</h3>
+                        <p class="course-description">AI promptlarning asosiy qoidalari va tamoyillarini o'rganing.</p>
+                        <div class="course-meta">
+                            <div class="course-duration">
+                                <span>⏱️</span>
+                                <span>4 soat</span>
+                            </div>
+                            <div class="course-students">
+                                <span>👥</span>
+                                <span>1,245</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-image">💡</div>
+                    <div class="course-content">
+                        <span class="course-level">O'rta</span>
+                        <h3 class="course-title">ChatGPT Maxsus Kurs</h3>
+                        <p class="course-description">ChatGPT bilan professional darajada ishlashni o'rganing.</p>
+                        <div class="course-meta">
+                            <div class="course-duration">
+                                <span>⏱️</span>
+                                <span>6 soat</span>
+                            </div>
+                            <div class="course-students">
+                                <span>👥</span>
+                                <span>892</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-image">🚀</div>
+                    <div class="course-content">
+                        <span class="course-level">Yuqori</span>
+                        <h3 class="course-title">Biznes uchun AI</h3>
+                        <p class="course-description">AI yordamida biznesingizni avtomatlashtiring.</p>
+                        <div class="course-meta">
+                            <div class="course-duration">
+                                <span>⏱️</span>
+                                <span>8 soat</span>
+                            </div>
+                            <div class="course-students">
+                                <span>👥</span>
+                                <span>567</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-image">🎨</div>
+                    <div class="course-content">
+                        <span class="course-level">O'rta</span>
+                        <h3 class="course-title">AI Rasm Generatsiya</h3>
+                        <p class="course-description">Midjourney va DALL-E yordamida rasm yaratish.</p>
+                        <div class="course-meta">
+                            <div class="course-duration">
+                                <span>⏱️</span>
+                                <span>5 soat</span>
+                            </div>
+                            <div class="course-students">
+                                <span>👥</span>
+                                <span>734</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-image">📝</div>
+                    <div class="course-content">
+                        <span class="course-level">Boshlang'ich</span>
+                        <h3 class="course-title">Yozuv uchun AI</h3>
+                        <p class="course-description">Blog, maqola va kontent yozish uchun AI.</p>
+                        <div class="course-meta">
+                            <div class="course-duration">
+                                <span>⏱️</span>
+                                <span>4 soat</span>
+                            </div>
+                            <div class="course-students">
+                                <span>👥</span>
+                                <span>1,021</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-image">💻</div>
+                    <div class="course-content">
+                        <span class="course-level">Yuqori</span>
+                        <h3 class="course-title">Dasturlash uchun AI</h3>
+                        <p class="course-description">AI yordamida kod yozish va debug qilish.</p>
+                        <div class="course-meta">
+                            <div class="course-duration">
+                                <span>⏱️</span>
+                                <span>7 soat</span>
+                            </div>
+                            <div class="course-students">
+                                <span>👥</span>
+                                <span>623</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-image">📊</div>
+                    <div class="course-content">
+                        <span class="course-level">O'rta</span>
+                        <h3 class="course-title">Marketing va SMM</h3>
+                        <p class="course-description">AI yordamida marketing strategiyasi yaratish.</p>
+                        <div class="course-meta">
+                            <div class="course-duration">
+                                <span>⏱️</span>
+                                <span>5 soat</span>
+                            </div>
+                            <div class="course-students">
+                                <span>👥</span>
+                                <span>456</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-image">🎓</div>
+                    <div class="course-content">
+                        <span class="course-level">Boshlang'ich</span>
+                        <h3 class="course-title">Ta'lim uchun AI</h3>
+                        <p class="course-description">Dars rejalari va ta'lim materiallari yaratish.</p>
+                        <div class="course-meta">
+                            <div class="course-duration">
+                                <span>⏱️</span>
+                                <span>4 soat</span>
+                            </div>
+                            <div class="course-students">
+                                <span>👥</span>
+                                <span>889</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="tips-section">
+        <div class="container">
+            <h2 class="section-title">Prompt Yozish Qoidalari</h2>
+            <p class="section-subtitle">Professional promptlar yaratish uchun eng muhim tavsiyalar</p>
+            
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-number">01</div>
+                    <h3 class="tip-title">Aniq va Batafsil Bo'ling</h3>
+                    <p class="tip-description">Promptingizda nima istayotganingizni aniq va batafsil yozing. Qanchalik ko'p ma'lumot bersangiz, natija shunchalik yaxshi bo'ladi.</p>
+                    <div class="tip-example">
+                        Yomon: "Blog yoz"<br>
+                        Yaxshi: "500 so'zlik blog maqolasi yoz, mavzu: AI texnologiyalari, maqsadli auditoriya: yoshlar, ohang: do'stona"
+                    </div>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-number">02</div>
+                    <h3 class="tip-title">Kontekst Bering</h3>
+                    <p class="tip-description">AI ga vaziyat haqida to'liq ma'lumot bering. Kimga, nima uchun va qanday formatda kerakligini tushuntiring.</p>
+                    <div class="tip-example">
+                        "Mening biznesim - kichik kafe. Instagram uchun post yoz, maqsad: yangi mahsulotni targ'ib qilish, uslub: qisqa va qiziqarli"
+                    </div>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-number">03</div>
+                    <h3 class="tip-title">Misollar Keltiring</h3>
+                    <p class="tip-description">Qanday natija istayotganingizni ko'rsatish uchun misollar bering. Bu AI ga sizning kutganingizni tushunishga yordam beradi.</p>
+                    <div class="tip-example">
+                        "Quyidagi uslubda email yoz: [Misol email matnini kiriting]. Shu tartib va ohangda, lekin boshqa mavzu haqida."
+                    </div>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-number">04</div>
+                    <h3 class="tip-title">Bosqichma-Bosqich So'rang</h3>
+                    <p class="tip-description">Murakkab vazifalar uchun AI dan bosqichma-bosqich yechim tayyorlashni so'rang. Bu natijani yaxshilaydi.</p>
+                    <div class="tip-example">
+                        "Biznes reja yoz. Avval mavzu tahlilini bering, keyin raqobatchilarni o'rganing, so'ngra marketing strategiyasi yarating."
+                    </div>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-number">05</div>
+                    <h3 class="tip-title">Format Belgilang</h3>
+                    <p class="tip-description">Javob qanday formatda bo'lishini aniq ayting: ro'yxat, jadval, paragraf yoki boshqa format.</p>
+                    <div class="tip-example">
+                        "5 ta maslahat bering ro'yxat ko'rinishida. Har bir maslahat 2-3 jumlada bo'lsin va sarlavhasi bo'lsin."
+                    </div>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-number">06</div>
+                    <h3 class="tip-title">Rol Bering</h3>
+                    <p class="tip-description">AI ga rol bering - masalan, mutaxassis, o'qituvchi yoki maslahatchi sifatida javob berishni so'rang.</p>
+                    <div class="tip-example">
+                        "Tajribali marketing mutaxassisi sifatida gapirib, mening mahsulotim uchun SMM strategiyasi tayyorla."
+                    </div>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-number">07</div>
+                    <h3 class="tip-title">Cheklovlar Qo'ying</h3>
+                    <p class="tip-description">So'z soni, uzunlik, til yoki boshqa cheklovlarni belgilang. Bu natijani aniqroq qiladi.</p>
+                    <div class="tip-example">
+                        "200 so'zdan oshmaydigan, sodda va tushunarli tilda, emoji ishlatmasdan Instagram post yoz."
+                    </div>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-number">08</div>
+                    <h3 class="tip-title">Takrorlang va Yaxshilang</h3>
+                    <p class="tip-description">Dastlabki natija yoqmasa, promptni o'zgartiring va qayta urinib ko'ring. Har safar yaxshiroq bo'ladi.</p>
+                    <div class="tip-example">
+                        "Bu yaxshi, lekin yanada rasmiy va professional qiling. Texnik terminlardan foydalaning."
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="share-section">
+        <div class="container">
+            <div class="share-content">
+                <h2>Promptingizni Ulashing</h2>
+                <p>Sizning promptingiz va uning natijalari boshqalarga yordam berishi mumkin!</p>
+                
+                <form class="share-form" id="shareForm">
+                    <div class="form-group">
+                        <label for="userName">Ismingiz *</label>
+                        <input type="text" id="userName" required placeholder="Ismingizni kiriting">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="userContact">Kontakt (Telegram yoki Telefon) *</label>
+                        <input type="text" id="userContact" required placeholder="@username yoki +998...">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="promptText">Promptingiz *</label>
+                        <textarea id="promptText" required placeholder="Promptingizni bu yerga yozing..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="promptResult">Natija *</label>
+                        <textarea id="promptResult" required placeholder="Prompt qanday natija berdi?"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Yuborish</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Prompt Gallery</h3>
+                    <p>O'zbekiston uchun eng yaxshi AI promptlar to'plami. ChatGPT, Gemini, Claude va boshqa AI vositalari uchun professional promptlar.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Havolalar</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Bosh sahifa</a></li>
+                        <li><a href="school.html">Maktab</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Soha</h3>
+                    <ul class="footer-links">
+                        <li><a href="#writing">Yozuv</a></li>
+                        <li><a href="#coding">Dasturlash</a></li>
+                        <li><a href="#marketing">Marketing</a></li>
+                        <li><a href="#business">Biznes</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Aloqa</h3>
+                    <div class="contact-item">
+                        <span>📱</span>
+                        <a href="tel:+998977838253">+998-97-783-8253</a>
+                    </div>
+                    <div class="contact-item">
+                        <span>💬</span>
+                        <a href="https://t.me/abrorbekmalikov" target="_blank">@abrorbekmalikov</a>
+                    </div>
+                    <a href="https://t.me/abrorbekmalikov" target="_blank" class="contact-btn">Bizga Xabar Yuborish</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Prompt Gallery. Barcha huquqlar himoyalangan.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('shareForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Rahmat! Sizning promptingiz ko\'rib chiqiladi va tez orada saytga qo\'shiladi.');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>

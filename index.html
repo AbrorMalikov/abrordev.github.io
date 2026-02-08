@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="O'zbekiston uchun eng yaxshi AI promptlar galereyasi. ChatGPT, Gemini va boshqa AI vositalari uchun tayyor promptlar to'plami.">
+    <meta name="keywords" content="AI promptlar, ChatGPT promptlar, Gemini promptlar, AI o'zbek tilida, prompt engineering, sun'iy intellekt, Uzbekistan AI">
+    <meta name="author" content="Prompt Gallery">
+    <title>Prompt Gallery - AI Promptlar Galereyasi | O'zbekiston</title>
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Prompt Gallery - AI Promptlar Galereyasi">
+    <meta property="og:description" content="O'zbekiston uchun eng yaxshi AI promptlar to'plami">
+    <meta property="og:type" content="website">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;600;700;800&family=Bricolage+Grotesque:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0A0E27;
+            --secondary: #FF6B35;
+            --accent: #00D9FF;
+            --purple: #A855F7;
+            --purple-light: #C084FC;
+            --text: #E5E7EB;
+            --text-light: #9CA3AF;
+            --text-dim: #6B7280;
+            --bg: #0F0F23;
+            --bg-secondary: #1A1A2E;
+            --card-bg: #16213E;
+            --card-bg-hover: #1E2A47;
+            --border: #2D3748;
+            --shadow: rgba(0, 0, 0, 0.5);
+            --glow: rgba(168, 85, 247, 0.3);
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-accent: linear-gradient(135deg, #A855F7 0%, #EC4899 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        /* Ad Banner */
+        .ad-banner {
+            background: #000;
+            color: #fff;
+            text-align: center;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+        
+        .ad-banner a {
+            color: var(--accent);
+            text-decoration: none;
+            margin-left: 8px;
+            transition: opacity 0.3s;
+        }
+        
+        .ad-banner a:hover {
+            opacity: 0.8;
+        }
+        
+        /* Header */
+        header {
+            background: rgba(22, 33, 62, 0.8);
+            border-bottom: 1px solid var(--border);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(20px);
+        }
+        
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 100px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        
+        h1 {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #E5E7EB 0%, #A855F7 50%, #EC4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            text-shadow: 0 0 80px rgba(168, 85, 247, 0.5);
+        }
+        
+        .hero-subtitle {
+            font-size: 20px;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        
+        /* Search Box */
+        .search-box {
+            max-width: 700px;
+            margin: 0 auto 60px;
+            position: relative;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 18px 24px 18px 56px;
+            font-size: 16px;
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            background: var(--card-bg);
+            transition: all 0.3s;
+            font-family: 'Onest', sans-serif;
+            color: var(--text);
+        }
+        
+        .search-input::placeholder {
+            color: var(--text-dim);
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--purple);
+            box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.2), 0 0 40px rgba(168, 85, 247, 0.3);
+            background: var(--card-bg-hover);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+        
+        /* Filters */
+        .filters-section {
+            margin-bottom: 48px;
+        }
+        
+        .filter-group {
+            margin-bottom: 32px;
+        }
+        
+        .filter-label {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-light);
+            margin-bottom: 12px;
+            display: block;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid var(--border);
+            background: var(--card-bg);
+            border-radius: 24px;
+            font-family: 'Onest', sans-serif;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--text-light);
+        }
+        
+        .filter-btn:hover {
+            border-color: var(--purple);
+            background: rgba(168, 85, 247, 0.1);
+            color: var(--purple-light);
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.2);
+        }
+        
+        .filter-btn.active {
+            background: var(--gradient-accent);
+            border-color: transparent;
+            color: white;
+            box-shadow: 0 4px 20px rgba(168, 85, 247, 0.4);
+        }
+        
+        /* Prompts Grid */
+        .prompts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 24px;
+            margin-bottom: 80px;
+        }
+        
+        .prompt-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid var(--border);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .prompt-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-1);
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+        
+        .prompt-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 16px;
+            padding: 1px;
+            background: var(--gradient-accent);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        
+        .prompt-card:hover {
+            background: var(--card-bg-hover);
+            box-shadow: 0 20px 60px rgba(168, 85, 247, 0.3), 0 0 40px rgba(168, 85, 247, 0.1);
+            transform: translateY(-8px);
+            border-color: transparent;
+        }
+        
+        .prompt-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .prompt-card:hover::after {
+            opacity: 1;
+        }
+        
+        .prompt-card:nth-child(3n+2)::before {
+            background: var(--gradient-2);
+        }
+        
+        .prompt-card:nth-child(3n+3)::before {
+            background: var(--gradient-3);
+        }
+        
+        .prompt-tags {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .tag {
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        .tag-ai {
+            background: rgba(102, 126, 234, 0.15);
+            color: #667eea;
+        }
+        
+        .tag-category {
+            background: rgba(255, 107, 53, 0.15);
+            color: var(--secondary);
+        }
+        
+        .prompt-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+        
+        .prompt-description {
+            font-size: 15px;
+            color: var(--text-light);
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+        
+        .prompt-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+        
+        .prompt-actions {
+            display: flex;
+            gap: 8px;
+            flex: 1;
+        }
+        
+        .copy-btn,
+        .ai-btn {
+            flex: 1;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Onest', sans-serif;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        
+        .copy-btn {
+            background: var(--card-bg-hover);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        
+        .copy-btn:hover {
+            background: var(--bg-secondary);
+            border-color: var(--purple);
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.2);
+        }
+        
+        .ai-btn {
+            background: var(--gradient-accent);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ai-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .ai-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(168, 85, 247, 0.5);
+        }
+        
+        .ai-btn:hover::before {
+            opacity: 1;
+        }
+        
+        .likes {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+        
+        /* Share Form Section */
+        .share-section {
+            background: linear-gradient(135deg, #1A1A2E 0%, #16213E 100%);
+            padding: 80px 0;
+            margin-bottom: 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .share-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.2) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        
+        .share-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        
+        .share-content h2 {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #E5E7EB 0%, #A855F7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .share-content p {
+            font-size: 18px;
+            opacity: 0.8;
+            margin-bottom: 40px;
+            color: var(--text-light);
+        }
+        
+        .share-form {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border);
+        }
+        
+        .form-group {
+            margin-bottom: 24px;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text);
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-family: 'Onest', sans-serif;
+            font-size: 15px;
+            transition: all 0.3s;
+            background: var(--bg-secondary);
+            color: var(--text);
+        }
+        
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--text-dim);
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--purple);
+            box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.2);
+            background: var(--card-bg);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .submit-btn {
+            background: var(--gradient-accent);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Onest', sans-serif;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(168, 85, 247, 0.5);
+        }
+        
+        .submit-btn:hover::before {
+            opacity: 1;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--bg-secondary);
+            color: white;
+            padding: 60px 0 30px;
+            border-top: 1px solid var(--border);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-section p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        
+        .contact-item a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .contact-item a:hover {
+            color: var(--accent);
+        }
+        
+        .contact-btn {
+            display: inline-block;
+            background: var(--gradient-accent);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 16px;
+        }
+        
+        .contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(168, 85, 247, 0.5);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 24px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 36px;
+            }
+            
+            .hero-subtitle {
+                font-size: 16px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .prompts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .share-content h2 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Ad Banner -->
+    <div class="ad-banner">
+        Reklama uchun joy <a href="tel:+998977838253">+998-97-783-8253</a>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Prompt Gallery</div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Bosh sahifa</a></li>
+                    <li><a href="school.html">Maktab</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>AI Promptlar Galereyasi</h1>
+            <p class="hero-subtitle">ChatGPT, Gemini va boshqa AI vositalari uchun tayyor promptlar to'plami. O'zbekiston uchun maxsus tanlov.</p>
+            
+            <!-- Search Box -->
+            <div class="search-box">
+                <svg class="search-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input type="text" class="search-input" placeholder="Prompt qidiring..." id="searchInput">
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters Section -->
+    <section class="filters-section">
+        <div class="container">
+            <!-- AI Platform Filter -->
+            <div class="filter-group">
+                <span class="filter-label">AI Platformalar</span>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-ai="all">Barchasi</button>
+                    <button class="filter-btn" data-ai="chatgpt">ChatGPT</button>
+                    <button class="filter-btn" data-ai="gemini">Gemini</button>
+                    <button class="filter-btn" data-ai="claude">Claude</button>
+                    <button class="filter-btn" data-ai="midjourney">Midjourney</button>
+                    <button class="filter-btn" data-ai="dall-e">DALL-E</button>
+                </div>
+            </div>
+            
+            <!-- Category Filter -->
+            <div class="filter-group">
+                <span class="filter-label">Sohalar</span>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-category="all">Barchasi</button>
+                    <button class="filter-btn" data-category="writing">Yozuv</button>
+                    <button class="filter-btn" data-category="coding">Dasturlash</button>
+                    <button class="filter-btn" data-category="tech">Texnologiya</button>
+                    <button class="filter-btn" data-category="lifestyle">Lifestyle</button>
+                    <button class="filter-btn" data-category="marketing">Marketing</button>
+                    <button class="filter-btn" data-category="education">Ta'lim</button>
+                    <button class="filter-btn" data-category="business">Biznes</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prompts Grid -->
+    <section class="container">
+        <div class="prompts-grid" id="promptsGrid">
+            <!-- Prompt Cards (Sample) -->
+            <div class="prompt-card" data-ai="chatgpt" data-category="writing">
+                <div class="prompt-tags">
+                    <span class="tag tag-ai">ChatGPT</span>
+                    <span class="tag tag-category">Yozuv</span>
+                </div>
+                <h3 class="prompt-title">Blog Maqolasi Yaratish</h3>
+                <p class="prompt-description">SEO optimizatsiyalangan va o'quvchilarga foydali blog maqolalari yarating.</p>
+                <div class="prompt-footer">
+                    <div class="prompt-actions">
+                        <button class="copy-btn" data-prompt="Sen professional kontent yozuvchisan. Menga [mavzu] haqida SEO optimizatsiyalangan blog maqolasi yoz. Maqola 800-1000 so'zdan iborat bo'lsin, o'quvchilarga foydali va qiziqarli bo'lsin. Sarlavha, kirish, asosiy qism va xulosa bo'limlarini kiritgin.">
+                            <span>📋</span> Nusxa
+                        </button>
+                        <button class="ai-btn" data-ai-url="https://chat.openai.com">
+                            <span>🚀</span> AI'ga o'tish
+                        </button>
+                    </div>
+                    <span class="likes">❤️ 245</span>
+                </div>
+            </div>
+            
+            <div class="prompt-card" data-ai="gemini" data-category="coding">
+                <div class="prompt-tags">
+                    <span class="tag tag-ai">Gemini</span>
+                    <span class="tag tag-category">Dasturlash</span>
+                </div>
+                <h3 class="prompt-title">Python Kod Yozish</h3>
+                <p class="prompt-description">Toza va samarali Python kodi yozish uchun professional prompt.</p>
+                <div class="prompt-footer">
+                    <div class="prompt-actions">
+                        <button class="copy-btn" data-prompt="Sen tajribali Python dasturchisan. Menga [vazifa tavsifi] uchun Python kodi yoz. Kod toza, tushunarli va optimallashtirilgan bo'lsin. Har bir funksiyaga docstring qo'sh va murakkab qismlarni kommentariy bilan tushuntir.">
+                            <span>📋</span> Nusxa
+                        </button>
+                        <button class="ai-btn" data-ai-url="https://gemini.google.com">
+                            <span>🚀</span> AI'ga o'tish
+                        </button>
+                    </div>
+                    <span class="likes">❤️ 189</span>
+                </div>
+            </div>
+            
+            <div class="prompt-card" data-ai="claude" data-category="business">
+                <div class="prompt-tags">
+                    <span class="tag tag-ai">Claude</span>
+                    <span class="tag tag-category">Biznes</span>
+                </div>
+                <h3 class="prompt-title">Biznes Reja Tuzish</h3>
+                <p class="prompt-description">To'liq biznes reja va strategiya ishlab chiqish uchun prompt.</p>
+                <div class="prompt-footer">
+                    <div class="prompt-actions">
+                        <button class="copy-btn" data-prompt="Sen biznes maslahatchi va strategsisan. Menga [biznes g'oyasi] uchun to'liq biznes reja tuz. Quyidagilarni kiritgin: bozor tahlili, raqobatchilar tahlili, marketing strategiyasi, moliyaviy prognoz, xavflar va imkoniyatlar. Har bir bo'limni batafsil yoritgin.">
+                            <span>📋</span> Nusxa
+                        </button>
+                        <button class="ai-btn" data-ai-url="https://claude.ai">
+                            <span>🚀</span> AI'ga o'tish
+                        </button>
+                    </div>
+                    <span class="likes">❤️ 312</span>
+                </div>
+            </div>
+            
+            <div class="prompt-card" data-ai="midjourney" data-category="tech">
+                <div class="prompt-tags">
+                    <span class="tag tag-ai">Midjourney</span>
+                    <span class="tag tag-category">Texnologiya</span>
+                </div>
+                <h3 class="prompt-title">Logo Dizayni</h3>
+                <p class="prompt-description">Professional va zamonaviy logo dizaynlari yaratish.</p>
+                <div class="prompt-footer">
+                    <div class="prompt-actions">
+                        <button class="copy-btn" data-prompt="modern minimalist logo for [kompaniya nomi], [sanoat] industry, professional, clean design, vector style, [ranglar], white background, high quality --v 6">
+                            <span>📋</span> Nusxa
+                        </button>
+                        <button class="ai-btn" data-ai-url="https://www.midjourney.com">
+                            <span>🚀</span> AI'ga o'tish
+                        </button>
+                    </div>
+                    <span class="likes">❤️ 421</span>
+                </div>
+            </div>
+            
+            <div class="prompt-card" data-ai="chatgpt" data-category="marketing">
+                <div class="prompt-tags">
+                    <span class="tag tag-ai">ChatGPT</span>
+                    <span class="tag tag-category">Marketing</span>
+                </div>
+                <h3 class="prompt-title">SMM Kontent Reja</h3>
+                <p class="prompt-description">Ijtimoiy tarmoqlar uchun samarali kontent strategiyasi.</p>
+                <div class="prompt-footer">
+                    <div class="prompt-actions">
+                        <button class="copy-btn" data-prompt="Sen SMM mutaxassisisisan. Menga [biznes/mahsulot] uchun 30 kunlik ijtimoiy tarmoqlar kontent rejasi tuz. Instagram, Facebook va Telegram uchun postlar g'oyalarini ber. Har bir post uchun: mavzu, matn, hashteglar va eng yaxshi vaqtni ko'rsatgin.">
+                            <span>📋</span> Nusxa
+                        </button>
+                        <button class="ai-btn" data-ai-url="https://chat.openai.com">
+                            <span>🚀</span> AI'ga o'tish
+                        </button>
+                    </div>
+                    <span class="likes">❤️ 278</span>
+                </div>
+            </div>
+            
+            <div class="prompt-card" data-ai="dall-e" data-category="lifestyle">
+                <div class="prompt-tags">
+                    <span class="tag tag-ai">DALL-E</span>
+                    <span class="tag tag-category">Lifestyle</span>
+                </div>
+                <h3 class="prompt-title">Ichki Dizayn</h3>
+                <p class="prompt-description">Uy va ofis uchun zamonaviy dizayn g'oyalari yaratish.</p>
+                <div class="prompt-footer">
+                    <div class="prompt-actions">
+                        <button class="copy-btn" data-prompt="modern [xona turi] interior design, [stil: minimalist/contemporary/scandinavian], natural lighting, [ranglar] color scheme, cozy atmosphere, high-end furniture, plants, realistic photo quality">
+                            <span>📋</span> Nusxa
+                        </button>
+                        <button class="ai-btn" data-ai-url="https://chat.openai.com">
+                            <span>🚀</span> AI'ga o'tish
+                        </button>
+                    </div>
+                    <span class="likes">❤️ 156</span>
+                </div>
+            </div>
+            
+            <div class="prompt-card" data-ai="chatgpt" data-category="education">
+                <div class="prompt-tags">
+                    <span class="tag tag-ai">ChatGPT</span>
+                    <span class="tag tag-category">Ta'lim</span>
+                </div>
+                <h3 class="prompt-title">Dars Rejasi Tayyorlash</h3>
+                <p class="prompt-description">Samarali va qiziqarli dars rejalari tuzish uchun.</p>
+                <div class="prompt-footer">
+                    <div class="prompt-actions">
+                        <button class="copy-btn" data-prompt="Sen tajribali o'qituvchisan. Menga [fan/mavzu] bo'yicha [sinf] uchun 45 daqiqalik dars rejasi tuz. Darsning maqsadi, kirish, asosiy qism (mashg'ulotlar va faoliyatlar), xulosa va uyga vazifani kiritgin. O'quvchilarni jalb qilish uchun interaktiv faoliyatlar tavsiya et.">
+                            <span>📋</span> Nusxa
+                        </button>
+                        <button class="ai-btn" data-ai-url="https://chat.openai.com">
+                            <span>🚀</span> AI'ga o'tish
+                        </button>
+                    </div>
+                    <span class="likes">❤️ 203</span>
+                </div>
+            </div>
+            
+            <div class="prompt-card" data-ai="gemini" data-category="writing">
+                <div class="prompt-tags">
+                    <span class="tag tag-ai">Gemini</span>
+                    <span class="tag tag-category">Yozuv</span>
+                </div>
+                <h3 class="prompt-title">Email Shablon</h3>
+                <p class="prompt-description">Professional va ta'sirchan email xabarlari yozish.</p>
+                <div class="prompt-footer">
+                    <div class="prompt-actions">
+                        <button class="copy-btn" data-prompt="Sen professional muloqot mutaxassisisisan. Menga [maqsad: ish taklifi/hamkorlik/murojaat] uchun rasmiy email yoz. Emailning toni professional va do'stona bo'lsin. Qisqa va aniq bo'lsin, lekin barcha kerakli ma'lumotlarni o'z ichiga olsin. Mavzu satrini ham kiritgin.">
+                            <span>📋</span> Nusxa
+                        </button>
+                        <button class="ai-btn" data-ai-url="https://gemini.google.com">
+                            <span>🚀</span> AI'ga o'tish
+                        </button>
+                    </div>
+                    <span class="likes">❤️ 167</span>
+                </div>
+            </div>
+            
+            <div class="prompt-card" data-ai="claude" data-category="coding">
+                <div class="prompt-tags">
+                    <span class="tag tag-ai">Claude</span>
+                    <span class="tag tag-category">Dasturlash</span>
+                </div>
+                <h3 class="prompt-title">React Komponent</h3>
+                <p class="prompt-description">Zamonaviy va toza React komponentlar yaratish.</p>
+                <div class="prompt-footer">
+                    <div class="prompt-actions">
+                        <button class="copy-btn" data-prompt="Sen React dasturchisisan. Menga [komponent tavsifi] uchun React komponent yarat. TypeScript ishlatgin, functional component va hooks yondashuvi bo'lsin. Responsive dizayn, props validation va kommentariylarni kiritgin. Tailwind CSS yoki styled-components bilan stillashtir.">
+                            <span>📋</span> Nusxa
+                        </button>
+                        <button class="ai-btn" data-ai-url="https://claude.ai">
+                            <span>🚀</span> AI'ga o'tish
+                        </button>
+                    </div>
+                    <span class="likes">❤️ 294</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Share Form Section -->
+    <section class="share-section">
+        <div class="container">
+            <div class="share-content">
+                <h2>Promptingizni Ulashing</h2>
+                <p>Sizning promptingiz va uning natijalari boshqalarga yordam berishi mumkin!</p>
+                
+                <form class="share-form" id="shareForm">
+                    <div class="form-group">
+                        <label for="userName">Ismingiz *</label>
+                        <input type="text" id="userName" required placeholder="Ismingizni kiriting">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="userContact">Kontakt (Telegram yoki Telefon) *</label>
+                        <input type="text" id="userContact" required placeholder="@username yoki +998...">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="promptText">Promptingiz *</label>
+                        <textarea id="promptText" required placeholder="Promptingizni bu yerga yozing..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="promptResult">Natija *</label>
+                        <textarea id="promptResult" required placeholder="Prompt qanday natija berdi?"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Yuborish</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Prompt Gallery</h3>
+                    <p>O'zbekiston uchun eng yaxshi AI promptlar to'plami. ChatGPT, Gemini, Claude va boshqa AI vositalari uchun professional promptlar.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Havolalar</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Bosh sahifa</a></li>
+                        <li><a href="school.html">Maktab</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Soha</h3>
+                    <ul class="footer-links">
+                        <li><a href="#writing">Yozuv</a></li>
+                        <li><a href="#coding">Dasturlash</a></li>
+                        <li><a href="#marketing">Marketing</a></li>
+                        <li><a href="#business">Biznes</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Aloqa</h3>
+                    <div class="contact-item">
+                        <span>📱</span>
+                        <a href="tel:+998977838253">+998-97-783-8253</a>
+                    </div>
+                    <div class="contact-item">
+                        <span>💬</span>
+                        <a href="https://t.me/abrorbekmalikov" target="_blank">@abrorbekmalikov</a>
+                    </div>
+                    <a href="https://t.me/abrorbekmalikov" target="_blank" class="contact-btn">Bizga Xabar Yuborish</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Prompt Gallery. Barcha huquqlar himoyalangan.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Filter functionality
+        const aiFilters = document.querySelectorAll('[data-ai]');
+        const categoryFilters = document.querySelectorAll('[data-category]');
+        const promptCards = document.querySelectorAll('.prompt-card');
+        const searchInput = document.getElementById('searchInput');
+        
+        let currentAI = 'all';
+        let currentCategory = 'all';
+        
+        // AI Filter
+        aiFilters.forEach(btn => {
+            btn.addEventListener('click', () => {
+                aiFilters.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentAI = btn.dataset.ai;
+                filterCards();
+            });
+        });
+        
+        // Category Filter
+        categoryFilters.forEach(btn => {
+            btn.addEventListener('click', () => {
+                categoryFilters.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentCategory = btn.dataset.category;
+                filterCards();
+            });
+        });
+        
+        // Search
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            promptCards.forEach(card => {
+                const title = card.querySelector('.prompt-title').textContent.toLowerCase();
+                const desc = card.querySelector('.prompt-description').textContent.toLowerCase();
+                if (title.includes(searchTerm) || desc.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+        
+        // Filter cards
+        function filterCards() {
+            promptCards.forEach(card => {
+                const cardAI = card.dataset.ai;
+                const cardCategory = card.dataset.category;
+                
+                const aiMatch = currentAI === 'all' || cardAI === currentAI;
+                const categoryMatch = currentCategory === 'all' || cardCategory === currentCategory;
+                
+                if (aiMatch && categoryMatch) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+        
+        // Copy button
+        document.querySelectorAll('.copy-btn').forEach(btn => {
+            btn.addEventListener('click', async (e) => {
+                e.stopPropagation();
+                const promptText = btn.dataset.prompt;
+                
+                try {
+                    await navigator.clipboard.writeText(promptText);
+                    const originalHTML = btn.innerHTML;
+                    btn.innerHTML = '<span>✅</span> Nusxa olindi!';
+                    btn.style.background = 'var(--gradient-accent)';
+                    btn.style.color = 'white';
+                    btn.style.borderColor = 'transparent';
+                    
+                    setTimeout(() => {
+                        btn.innerHTML = originalHTML;
+                        btn.style.background = '';
+                        btn.style.color = '';
+                        btn.style.borderColor = '';
+                    }, 2000);
+                } catch (err) {
+                    // Fallback for browsers that don't support clipboard API
+                    const textArea = document.createElement('textarea');
+                    textArea.value = promptText;
+                    textArea.style.position = 'fixed';
+                    textArea.style.left = '-999999px';
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    try {
+                        document.execCommand('copy');
+                        const originalHTML = btn.innerHTML;
+                        btn.innerHTML = '<span>✅</span> Nusxa olindi!';
+                        setTimeout(() => {
+                            btn.innerHTML = originalHTML;
+                        }, 2000);
+                    } catch (err) {
+                        console.error('Nusxa olishda xatolik:', err);
+                    }
+                    document.body.removeChild(textArea);
+                }
+            });
+        });
+        
+        // AI button
+        document.querySelectorAll('.ai-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const aiUrl = btn.dataset.aiUrl;
+                window.open(aiUrl, '_blank');
+            });
+        });
+        
+        // Form submission
+        document.getElementById('shareForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Rahmat! Sizning promptingiz ko\'rib chiqiladi va tez orada saytga qo\'shiladi.');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>

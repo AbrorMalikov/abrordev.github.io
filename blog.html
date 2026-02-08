@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI va Prompt Engineering haqida so'ngi yangiliklar, maqolalar va maslahatlar. O'zbekiston uchun AI blog.">
+    <meta name="keywords" content="AI yangiliklar, prompt engineering blog, ChatGPT yangiliklari, AI maqolalar, sun'iy intellekt, Uzbekistan AI news">
+    <title>Prompt Gallery Blog - AI va Prompt Engineering Yangiliklari</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;600;700;800&family=Bricolage+Grotesque:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0A0E27;
+            --secondary: #FF6B35;
+            --accent: #00D9FF;
+            --text: #E5E7EB;
+            --text-light: #9CA3AF;
+            --bg: #0F0F23;
+            --card-bg: #16213E;
+            --border: #2D3748;
+            --shadow: rgba(0, 0, 0, 0.08);
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .ad-banner {
+            background: #000;
+            color: #fff;
+            text-align: center;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+        
+        .ad-banner a {
+            color: var(--accent);
+            text-decoration: none;
+            margin-left: 8px;
+            transition: opacity 0.3s;
+        }
+        
+        .ad-banner a:hover {
+            opacity: 0.8;
+        }
+        
+        header {
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background: rgba(22, 33, 62, 0.8);
+        }
+        
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 80px 0;
+            text-align: center;
+            color: white;
+        }
+        
+        .hero h1 {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Featured Post */
+        .featured-section {
+            padding: 80px 0 40px;
+        }
+        
+        .featured-post {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 40px;
+            background: var(--card-bg);
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            margin-bottom: 60px;
+        }
+        
+        .featured-image {
+            background: var(--gradient-1);
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 120px;
+        }
+        
+        .featured-content {
+            padding: 40px 40px 40px 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .featured-badge {
+            display: inline-block;
+            background: rgba(255, 107, 53, 0.15);
+            color: var(--secondary);
+            padding: 6px 16px;
+            border-radius: 16px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+            width: fit-content;
+        }
+        
+        .featured-title {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            color: var(--text);
+        }
+        
+        .featured-excerpt {
+            font-size: 17px;
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+        
+        .featured-meta {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 14px;
+            color: var(--text-light);
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .read-more {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.3s;
+            width: fit-content;
+        }
+        
+        .read-more:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+        
+        /* Blog Grid */
+        .blog-section {
+            padding: 40px 0 80px;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+        }
+        
+        .category-filter {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .category-btn {
+            padding: 8px 20px;
+            border: 2px solid var(--border);
+            background: var(--card-bg);
+            border-radius: 20px;
+            font-family: 'Onest', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--text);
+        }
+        
+        .category-btn:hover,
+        .category-btn.active {
+            border-color: var(--secondary);
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+        
+        .blog-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px var(--shadow);
+        }
+        
+        .blog-image {
+            width: 100%;
+            height: 220px;
+            background: var(--gradient-2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+        }
+        
+        .blog-card:nth-child(2n) .blog-image {
+            background: var(--gradient-1);
+        }
+        
+        .blog-card:nth-child(3n) .blog-image {
+            background: var(--gradient-3);
+        }
+        
+        .blog-content {
+            padding: 28px;
+        }
+        
+        .blog-category {
+            display: inline-block;
+            background: rgba(102, 126, 234, 0.15);
+            color: #667eea;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+        
+        .blog-title {
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+        
+        .blog-excerpt {
+            font-size: 15px;
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .blog-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            font-size: 13px;
+            color: var(--text-light);
+        }
+        
+        /* Share Section */
+        .share-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 80px 0;
+        }
+        
+        .share-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            color: white;
+        }
+        
+        .share-content h2 {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        
+        .share-content p {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+        
+        .share-form {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+        
+        .form-group {
+            margin-bottom: 24px;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text);
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-family: 'Onest', sans-serif;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Onest', sans-serif;
+            width: 100%;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-section p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        
+        .contact-item a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .contact-item a:hover {
+            color: var(--accent);
+        }
+        
+        .contact-btn {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--primary);
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 16px;
+        }
+        
+        .contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 217, 255, 0.3);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 24px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+        }
+        
+        @media (max-width: 1024px) {
+            .blog-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .featured-post {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .category-filter {
+                overflow-x: auto;
+                padding-bottom: 8px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="ad-banner">
+        Reklama uchun joy <a href="tel:+998977838253">+998-97-783-8253</a>
+    </div>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Prompt Gallery</div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Bosh sahifa</a></li>
+                    <li><a href="school.html">Maktab</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>AI va Prompt Engineering Blog</h1>
+            <p>Sun'iy intellekt sohasidagi so'ngi yangiliklar, maslahatlar va tajribalar. O'zbekiston uchun maxsus kontent.</p>
+        </div>
+    </section>
+
+    <section class="featured-section">
+        <div class="container">
+            <div class="featured-post">
+                <div class="featured-image">🚀</div>
+                <div class="featured-content">
+                    <span class="featured-badge">TANLANGAN MAQOLA</span>
+                    <h2 class="featured-title">ChatGPT-4o: Yangi Imkoniyatlar va O'zgarishlar</h2>
+                    <p class="featured-excerpt">OpenAI tomonidan e'lon qilingan ChatGPT-4o modeli ko'plab yangi funksiyalar va yaxshilanishlar bilan keldi. Bu maqolada yangi modelning asosiy imkoniyatlari va ulardan qanday foydalanishni ko'rib chiqamiz.</p>
+                    <div class="featured-meta">
+                        <div class="meta-item">
+                            <span>📅</span>
+                            <span>8 Fevral, 2026</span>
+                        </div>
+                        <div class="meta-item">
+                            <span>⏱️</span>
+                            <span>8 daqiqa</span>
+                        </div>
+                        <div class="meta-item">
+                            <span>👁️</span>
+                            <span>2,345 ko'rishlar</span>
+                        </div>
+                    </div>
+                    <a href="#" class="read-more">To'liq O'qish</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="blog-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">So'ngi Maqolalar</h2>
+                <div class="category-filter">
+                    <button class="category-btn active">Barchasi</button>
+                    <button class="category-btn">Yangiliklar</button>
+                    <button class="category-btn">Qo'llanma</button>
+                    <button class="category-btn">Maslahatlar</button>
+                </div>
+            </div>
+            
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <div class="blog-image">💡</div>
+                    <div class="blog-content">
+                        <span class="blog-category">Qo'llanma</span>
+                        <h3 class="blog-title">Gemini Pro: To'liq Qo'llanma O'zbek Tilida</h3>
+                        <p class="blog-excerpt">Google'ning yangi AI modeli Gemini Pro'dan qanday foydalanish haqida batafsil qo'llanma.</p>
+                        <div class="blog-footer">
+                            <span>5 Fevral, 2026</span>
+                            <span>6 daqiqa</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="blog-card">
+                    <div class="blog-image">📊</div>
+                    <div class="blog-content">
+                        <span class="blog-category">Maslahatlar</span>
+                        <h3 class="blog-title">Biznes uchun AI: 10 ta Amaliy Maslahat</h3>
+                        <p class="blog-excerpt">Kichik va o'rta bizneslar uchun AI texnologiyalarini qo'llash bo'yicha amaliy tavsiyalar.</p>
+                        <div class="blog-footer">
+                            <span>3 Fevral, 2026</span>
+                            <span>7 daqiqa</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="blog-card">
+                    <div class="blog-image">🎨</div>
+                    <div class="blog-content">
+                        <span class="blog-category">Yangiliklar</span>
+                        <h3 class="blog-title">Midjourney V7: Yangi Dizayn Imkoniyatlari</h3>
+                        <p class="blog-excerpt">Midjourney'ning yangi versiyasi professional dizaynerlar uchun qanday yangiliklar olib keldi.</p>
+                        <div class="blog-footer">
+                            <span>1 Fevral, 2026</span>
+                            <span>5 daqiqa</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="blog-card">
+                    <div class="blog-image">✍️</div>
+                    <div class="blog-content">
+                        <span class="blog-category">Qo'llanma</span>
+                        <h3 class="blog-title">AI yordamida Kontent Yaratish</h3>
+                        <p class="blog-excerpt">Blog, ijtimoiy tarmoqlar va website uchun kontent yaratishda AI'dan foydalanish.</p>
+                        <div class="blog-footer">
+                            <span>28 Yanvar, 2026</span>
+                            <span>8 daqiqa</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="blog-card">
+                    <div class="blog-image">🤖</div>
+                    <div class="blog-content">
+                        <span class="blog-category">Yangiliklar</span>
+                        <h3 class="blog-title">Claude 3.5: Anthropic'dan Yangilik</h3>
+                        <p class="blog-excerpt">Claude AI'ning yangi versiyasi va uning asosiy afzalliklari haqida batafsil.</p>
+                        <div class="blog-footer">
+                            <span>25 Yanvar, 2026</span>
+                            <span>6 daqiqa</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="blog-card">
+                    <div class="blog-image">💻</div>
+                    <div class="blog-content">
+                        <span class="blog-category">Maslahatlar</span>
+                        <h3 class="blog-title">Dasturchilar uchun AI: Kodni Tezroq Yozing</h3>
+                        <p class="blog-excerpt">GitHub Copilot, Claude va ChatGPT yordamida dasturlashni tezlashtirish.</p>
+                        <div class="blog-footer">
+                            <span>22 Yanvar, 2026</span>
+                            <span>9 daqiqa</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="blog-card">
+                    <div class="blog-image">🎓</div>
+                    <div class="blog-content">
+                        <span class="blog-category">Qo'llanma</span>
+                        <h3 class="blog-title">O'qituvchilar uchun AI Vositalari</h3>
+                        <p class="blog-excerpt">Dars rejalari, testlar va o'quv materiallari yaratishda AI'dan foydalanish.</p>
+                        <div class="blog-footer">
+                            <span>18 Yanvar, 2026</span>
+                            <span>7 daqiqa</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="blog-card">
+                    <div class="blog-image">📱</div>
+                    <div class="blog-content">
+                        <span class="blog-category">Yangiliklar</span>
+                        <h3 class="blog-title">Mobil Ilovalar uchun AI Integratsiya</h3>
+                        <p class="blog-excerpt">Mobil dasturlarga AI funksiyalarini qo'shish bo'yicha qo'llanma.</p>
+                        <div class="blog-footer">
+                            <span>15 Yanvar, 2026</span>
+                            <span>10 daqiqa</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="blog-card">
+                    <div class="blog-image">🔍</div>
+                    <div class="blog-content">
+                        <span class="blog-category">Maslahatlar</span>
+                        <h3 class="blog-title">SEO va AI: Kelajak Strategiyasi</h3>
+                        <p class="blog-excerpt">AI texnologiyalaridan SEO optimizatsiyasida qanday foydalanish mumkin.</p>
+                        <div class="blog-footer">
+                            <span>12 Yanvar, 2026</span>
+                            <span>8 daqiqa</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="share-section">
+        <div class="container">
+            <div class="share-content">
+                <h2>Promptingizni Ulashing</h2>
+                <p>Sizning promptingiz va uning natijalari boshqalarga yordam berishi mumkin!</p>
+                
+                <form class="share-form" id="shareForm">
+                    <div class="form-group">
+                        <label for="userName">Ismingiz *</label>
+                        <input type="text" id="userName" required placeholder="Ismingizni kiriting">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="userContact">Kontakt (Telegram yoki Telefon) *</label>
+                        <input type="text" id="userContact" required placeholder="@username yoki +998...">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="promptText">Promptingiz *</label>
+                        <textarea id="promptText" required placeholder="Promptingizni bu yerga yozing..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="promptResult">Natija *</label>
+                        <textarea id="promptResult" required placeholder="Prompt qanday natija berdi?"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Yuborish</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Prompt Gallery</h3>
+                    <p>O'zbekiston uchun eng yaxshi AI promptlar to'plami. ChatGPT, Gemini, Claude va boshqa AI vositalari uchun professional promptlar.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Havolalar</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Bosh sahifa</a></li>
+                        <li><a href="school.html">Maktab</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Soha</h3>
+                    <ul class="footer-links">
+                        <li><a href="#writing">Yozuv</a></li>
+                        <li><a href="#coding">Dasturlash</a></li>
+                        <li><a href="#marketing">Marketing</a></li>
+                        <li><a href="#business">Biznes</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Aloqa</h3>
+                    <div class="contact-item">
+                        <span>📱</span>
+                        <a href="tel:+998977838253">+998-97-783-8253</a>
+                    </div>
+                    <div class="contact-item">
+                        <span>💬</span>
+                        <a href="https://t.me/abrorbekmalikov" target="_blank">@abrorbekmalikov</a>
+                    </div>
+                    <a href="https://t.me/abrorbekmalikov" target="_blank" class="contact-btn">Bizga Xabar Yuborish</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Prompt Gallery. Barcha huquqlar himoyalangan.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('shareForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Rahmat! Sizning promptingiz ko\'rib chiqiladi va tez orada saytga qo\'shiladi.');
+            e.target.reset();
+        });
+        
+        // Category filter
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
